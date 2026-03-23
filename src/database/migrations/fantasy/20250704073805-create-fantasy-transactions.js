@@ -1,0 +1,108 @@
+module.exports = {
+  /**
+   * @param {import('sequelize').QueryInterface} queryInterface
+   * @param {import('sequelize').DataTypes} DataTypes
+   */
+  up: async (queryInterface, DataTypes) => {
+    return queryInterface.createTable(
+      'fantasy_transactions',
+      {
+        id: {
+          autoIncrement: true,
+          type: DataTypes.BIGINT,
+          allowNull: false,
+          primaryKey: true,
+          fieldName: 'id',
+          _modelAttribute: true,
+          field: 'id'
+        },
+        transactionId: {
+          type: DataTypes.STRING,
+          defaultValue: DataTypes.UUIDV4,
+          unique: true,
+          fieldName: 'transactionId',
+          _modelAttribute: true,
+          field: 'transaction_id'
+        },
+        userId: {
+          type: DataTypes.INTEGER,
+          allowNull: false,
+          fieldName: 'userId',
+          _modelAttribute: true,
+          field: 'user_id',
+          references: {
+            model: {
+              tableName: 'users',
+              table: 'users',
+              name: 'user',
+              schema: 'public',
+              delimiter: '.'
+            },
+            key: 'id'
+          },
+          onDelete: 'NO ACTION',
+          onUpdate: 'CASCADE'
+        },
+        gameId: {
+          type: DataTypes.BIGINT,
+          allowNull: false,
+          fieldName: 'gameId',
+          _modelAttribute: true,
+          field: 'game_id'
+        },
+        ledgerId: {
+          type: DataTypes.BIGINT,
+          allowNull: false,
+          fieldName: 'ledgerId',
+          _modelAttribute: true,
+          field: 'ledger_id',
+          references: {
+            model: {
+              tableName: 'ledgers',
+              table: 'ledgers',
+              name: 'ledger',
+              schema: 'public',
+              delimiter: '.'
+            },
+            key: 'id'
+          },
+          onDelete: 'NO ACTION',
+          onUpdate: 'CASCADE'
+        },
+        status: {
+          type: DataTypes.ENUM,
+          allowNull: false,
+          defaultValue: 'pending',
+          values: ['pending', 'completed', 'failed'],
+          fieldName: 'status',
+          _modelAttribute: true,
+          field: 'status'
+        },
+        createdAt: {
+          type: DataTypes.DATE,
+          allowNull: false,
+          fieldName: 'createdAt',
+          _modelAttribute: true,
+          field: 'created_at'
+        },
+        updatedAt: {
+          type: DataTypes.DATE,
+          allowNull: false,
+          fieldName: 'updatedAt',
+          _modelAttribute: true,
+          field: 'updated_at'
+        }
+      },
+      {
+        schema: 'public'
+      }
+    )
+  },
+  /**
+   * @param {import('sequelize').QueryInterface} queryInterface
+   * @param {import('sequelize').DataTypes} DataTypes
+   */
+  down: async (queryInterface, _) => {
+    return queryInterface.dropTable('fantasy_transactions', { schema: 'public' })
+  }
+}

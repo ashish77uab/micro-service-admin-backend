@@ -1,0 +1,20 @@
+
+export const SCHEDULE_BLOCKS = {
+  FULL: 'FULL',
+  EARLY: 'EARLY',
+  LATE: 'LATE',
+  NIGHT: 'NIGHT'
+}
+
+export const STATUS = {
+  DRAFT: 'DRAFT',
+  READY_TO_PUBLISH: 'READY_TO_PUBLISH',
+  ACTIVE: 'ACTIVE',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+}
+
+module.exports = {
+  STATUS,
+  SCHEDULE_BLOCKS
+}

@@ -1,0 +1,42 @@
+import { sequelize } from '@src/database'
+import { APIError } from '@src/errors/api.error'
+import ajv from '@src/libs/ajv'
+import { ServiceBase } from '@src/libs/serviceBase'
+import { Op } from 'sequelize'
+
+const constraints = ajv.compile({
+  type: 'object',
+  properties: {
+    userIds: { type: 'array' },
+    isActive: { type: 'boolean', default: true }
+  },
+  required: ['userIds']
+})
+
+export class TogglePlayerService extends ServiceBase {
+  get constraints () {
+    return constraints
+  }
+
+  async run () {
+    try {
+      const isActive = this.args.isActive
+      const user = await sequelize.models.user.findAll({
+        attributes: ['id', 'isActive', 'emailVerified'],
+        where: { id: this.args.userIds }
+      })
+
+      if (user.length === 0) return this.addError('UserDoesNotExistsErrorType')
+      await sequelize.models.user.update(
+        { isActive: isActive },
+        {
+          where: { id: { [Op.in]: this.args.userIds } }
+        }
+      )
+
+      return { success: true }
+    } catch (error) {
+      throw new APIError(error)
+    }
+  }
+}
